@@ -6,6 +6,11 @@ const BR={"joya": ["hz-common.js", "hz-b-joya.js"], "zina": ["hz-common.js", "hz
 const N={"index.html": ["hz-common.js", "hz-index.js"], "about.html": ["hz-common.js", "hz-about.js"], "portfolio.html": ["hz-common.js", "hz-portfolio.js"], "contact.html": ["hz-common.js", "hz-contact.js"], "printing.html": ["hz-common.js", "hz-printing.js"], "print-mug.html": ["hz-common.js", "hz-print-mug.js"], "gallery.html": ["hz-common.js", "hz-gallery.js"], "brand.html": ["hz-common.js", "hz-brand.js"], "game.html": ["hz-common.js", "hz-game.js"]};
 const F=document.getElementById('f');
 const L={};
+// عداد الزوار: يبعث اسم الصفحة برك، موش الرابط (باش ما يخرجش الكود الخاص)
+window.goatcounter={no_onload:true};
+const gc=document.createElement('script');gc.async=true;gc.dataset.goatcounter='https://howarezmyet.goatcounter.com/count';gc.src='https://gc.zgo.at/count.js';
+let seen=null;const track=()=>{const p=seen;if(p&&window.goatcounter.count)window.goatcounter.count({path:p,title:p})};
+gc.onload=track;document.head.append(gc);
 const load=f=>L[f]||(L[f]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=f;e.onload=ok;e.onerror=()=>{delete L[f];e.remove();no()};document.head.append(e)}));
 let turn=0;
 async function render(){const me=++turn;let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}const u=h||'index.html',[path,anchor]=u.split('#'),[n,rest]=path.split('?b='),[q,...ex]=(rest||'').split('&'),rc=new URLSearchParams(ex.join('&')).get('r');
@@ -14,7 +19,9 @@ if(me!==turn)return;
 let s=(P[n]||P['index.html']).replace(/(?:images|fonts)\/[\w\/-]+\.(?:webp|otf|ttf)/g,m=>A[m]||m);
 s=s.replace('<script>function nav','<script>window.Q='+JSON.stringify(q||null)+';window.RC='+JSON.stringify(rc).replace(/</g,'\\u003c')+';<\/script><script>function nav');
 if(anchor)s=s.replace('</body>','<script>document.getElementById('+JSON.stringify(anchor)+')?.scrollIntoView()<\/script></body>');
-F.srcdoc=s}
+F.srcdoc=s
+const page=n==='brand.html'?'/brand/'+(Object.keys(BR).includes(q)?q:'benna'):'/'+(P[n]?n:'index.html');
+if(page!==seen){seen=page;track()}}
 addEventListener('message',e=>{if(e.source!==F.contentWindow||!e.data.go)return;const u=e.data.go;
 if(!P[u.split(/[?#]/)[0]]){const t=document.getElementById('soon');t.style.display='block';setTimeout(()=>t.style.display='none',1500);return}
 location.hash=u});
