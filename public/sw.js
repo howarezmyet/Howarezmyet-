@@ -1,4 +1,4 @@
-const CACHE = 'howarezmyet-v3';
+const CACHE = 'howarezmyet-v4';
 const SHELL = [
   './',
   './index.html',
