@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://howarezmyet.github.io/Howarezmyet-/sitemap.xml

@@ -34,6 +34,12 @@ export default defineConfig(() => {
               force: true,
             });
           }
+
+          // Exclude untouched original backup HTML from deployed dist/ (saves ~7.4 MB)
+          const backupDir = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(backupDir)) {
+            fs.rmSync(backupDir, { recursive: true, force: true });
+          }
         },
       },
     ],
