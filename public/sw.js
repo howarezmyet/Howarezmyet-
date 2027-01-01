@@ -1,4 +1,4 @@
-const CACHE = 'howarezmyet-v4';
+const CACHE = 'howarezmyet-v7';
 const SHELL = [
   './',
   './index.html',
@@ -28,8 +28,10 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('.mp4')) return;
 
   // Network-first for HTML shell, stale-while-revalidate for JS/assets chunks
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
